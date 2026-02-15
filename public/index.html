@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMAR PC | متجر الكمبيوتر الاحترافي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="logo">OMAR<span>PC</span></div>
+            <div class="search-box">
+                <input type="text" id="searchInput" onkeyup="searchProducts()" placeholder="ابحث عن تجميعة، شاشة، ماوس...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="cart-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
+            </div>
+        </div>
+        <nav class="cat-nav">
+            <button onclick="loadProducts('الكل')">الكل</button>
+            <button onclick="loadProducts('تجميعات')">تجميعات</button>
+            <button onclick="loadProducts('شاشات')">شاشات</button>
+            <button onclick="loadProducts('قطع')">قطع هاردوير</button>
+            <button onclick="loadProducts('اكسسوارات')">اكسسوارات</button>
+        </nav>
+    </header>
+
+    <div id="product-area" class="product-grid"></div>
+
+    <div id="cart-side" class="cart-side">
+        <h3>سلة المشتريات</h3>
+        <div id="cart-items"></div>
+        <div class="cart-total">المجموع: <span id="total-val">0</span> ₪</div>
+        <button class="order-btn" onclick="openModal()">إتمام الطلب</button>
+        <button class="close-btn" onclick="toggleCart()">إغلاق</button>
+    </div>
+
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <h3>تفاصيل التوصيل (الدفع عند الاستلام)</h3>
+            <input type="text" id="cust-name" placeholder="الاسم الكامل">
+            <input type="tel" id="cust-phone" placeholder="رقم الجوال">
+            <input type="text" id="cust-addr" placeholder="العنوان بالتفصيل">
+            <button onclick="submitOrder()">تأكيد الطلب</button>
+            <button onclick="closeModal()">إلغاء</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

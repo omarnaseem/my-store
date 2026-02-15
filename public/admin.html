@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إدارة OMAR PC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background:#f4f4f4; color:#333;">
+    <div style="background:#232f3e; color:white; padding:20px; text-align:center;">
+        <h2>لوحة التحكم الاحترافية</h2>
+    </div>
+    
+    <div style="display:flex; padding:20px; gap:20px;">
+        <div style="flex:1; background:white; padding:20px; border-radius:10px;">
+            <h3>إضافة منتج (SQL)</h3>
+            <input type="text" id="adm-name" placeholder="اسم المنتج" class="adm-in">
+            <input type="number" id="adm-price" placeholder="السعر" class="adm-in">
+            <select id="adm-cat" class="adm-in">
+                <option value="تجميعات">تجميعات</option>
+                <option value="شاشات">شاشات</option>
+                <option value="قطع">قطع هاردوير</option>
+                <option value="اكسسوارات">اكسسوارات</option>
+            </select>
+            <input type="text" id="adm-img" placeholder="رابط الصورة" class="adm-in">
+            <button onclick="addProduct()" class="btn-add">نشر في الموقع</button>
+        </div>
+
+        <div style="flex:2; background:white; padding:20px; border-radius:10px;">
+            <h3>الأوردرات الحالية</h3>
+            <div id="orders-list"></div>
+        </div>
+    </div>
+
+    <script>
+        async function addProduct() {
+            const data = {
+                name: document.getElementById('adm-name').value,
+                price: document.getElementById('adm-price').value,
+                category: document.getElementById('adm-cat').value,
+                image: document.getElementById('adm-img').value
+            };
+            await fetch('/api/products', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)});
+            alert("تم الحفظ!"); location.reload();
+        }
+
+        async function loadOrders() {
+            const res = await fetch('/api/orders');
+            const orders = await res.json();
+            document.getElementById('orders-list').innerHTML = orders.map(o => `
+                <div style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+                    <b>طلب #${o.id} - ${o.customer_name}</b> (حالة: ${o.status})<br>
+                    الهاتف: ${o.phone} | العنوان: ${o.address}<br>
+                    المبلغ: ${o.total} ₪
+                    <select onchange="updateStatus(${o.id}, this.value)">
+                        <option value="جديد">جديد</option>
+                        <option value="تم التجهيز">تجهيز</option>
+                        <option value="تم التوصيل">تسليم</option>
+                    </select>
+                </div>
+            `).join('');
+        }
+        
+        async function updateStatus(id, status) {
+            await fetch('/api/orders/'+id, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify({status})});
+        }
+        window.onload = loadOrders;
+    </script>
+</body>
+</html>
